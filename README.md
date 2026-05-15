@@ -2,7 +2,7 @@
 
 FlowRec 是一个桌面录制软件项目，采用“客户端 + 服务端”的架构设计。客户端负责桌面录制、音频采集、摄像头画中画、视频封装与本地交互；服务端负责版本检查、安装包下载与自动更新分发。
 
-项目当前主要面向 Windows 桌面录制场景，客户端基于 C++、Qt 6 和 FFmpeg 开发，服务端基于 Java 21 与 Spring Boot 开发。
+项目当前主要面向 Windows 桌面录制场景，客户端基于 C++、Qt6 QtQuick/QML 和 FFmpeg8.1 开发，服务端基于 Java 21 与 Spring Boot 开发。
 
 ## 功能特性
 
@@ -20,7 +20,7 @@ FlowRec 是一个桌面录制软件项目，采用“客户端 + 服务端”的
 ### 客户端
 
 - C++17
-- Qt 6.8+ / Qt Quick / Qt Quick Controls 2 / Qt Network / Qt Widgets
+- Qt 6.8+ / Qt Quick / Qt Quick Controls 2 / Qt Network
 - CMake 3.16+
 - FFmpeg 8.1 shared build
 - Windows GDI / DXGI / WASAPI / DirectShow
@@ -63,7 +63,7 @@ flow-rec/
 ### 客户端开发环境
 
 - Windows 10 / Windows 11
-- Visual Studio 2022，或其他支持 C++17 的 MSVC 工具链
+- QtQcreator，或其他支持 C++17 的 MSVC 工具链
 - Qt 6.8 或更高版本
 - CMake 3.16 或更高版本
 - FFmpeg 8.1 shared build
@@ -379,16 +379,6 @@ update.installer-dir=/workspace/java_project/flowrec/installers
 java -jar FlowRecServer-0.0.1-SNAPSHOT.jar
 ```
 
-## GitHub 上传建议
-
-上传到 GitHub 前建议检查以下事项：
-
-- 不要提交本地构建产物，例如 `build/`、`target/`、`.exe`、`.dll`、`.pdb`、`.obj`、安装包等。
-- 如果希望仓库克隆后即可构建客户端，需要确认 FFmpeg 的 `include`、`lib`、`bin` 是否完整提交，或在 README 中提供单独下载方式。
-- 当前项目依赖较大的 FFmpeg 预编译包，如果文件体积过大，建议使用 Git LFS 或改为文档说明下载地址。
-- 不要提交真实服务器 IP、账号、密钥、证书等敏感信息。
-- 建议补充开源许可证文件，例如 `LICENSE`。
-
 ## 常见问题
 
 ### CMake 找不到 Qt6
@@ -436,6 +426,4 @@ FlowRecClient/third_part/ffmpeg-8.1-full_build-shared/include/libavcodec/avcodec
 
 ## 许可证
 
-当前仓库尚未提供明确的开源许可证。上传到 GitHub 前，建议根据项目计划选择合适的许可证，例如 MIT、Apache-2.0 或 GPL 系列。
-
-请注意：FFmpeg 及其依赖组件有独立的许可证要求，发布客户端安装包时应一并核对 FFmpeg 构建选项和许可证合规要求。
+MIT License

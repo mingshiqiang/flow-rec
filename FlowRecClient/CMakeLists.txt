@@ -117,6 +117,8 @@ qt_add_qml_module(appFlowRecClient
         resources/record_normal.png
         resources/recording.png
         resources/record_pause.png
+        resources/login_no.png
+        resources/login_ok.png
 )
 
 set_target_properties(appFlowRecClient PROPERTIES

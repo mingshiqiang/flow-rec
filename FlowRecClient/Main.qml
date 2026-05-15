@@ -433,10 +433,18 @@ ApplicationWindow {
                 }
 
                 ToolButton {
-                    text: AuthManager.isLoggedIn
-                          ? qsTr("User: %1").arg(AuthManager.displayName)
-                          : qsTr("User")
-                    font.pixelSize: 13
+                    icon.source: AuthManager.isLoggedIn
+                                 ? "resources/login_ok.png"
+                                 : "resources/login_no.png"
+                    icon.width: 22
+                    icon.height: 22
+                    display: AbstractButton.IconOnly
+                    implicitWidth: 36
+                    implicitHeight: 36
+                    ToolTip.text: AuthManager.isLoggedIn
+                                  ? qsTr("User: %1").arg(AuthManager.displayName)
+                                  : qsTr("Login / Register")
+                    ToolTip.visible: hovered
                     onClicked: authDialog.open()
                 }
 
