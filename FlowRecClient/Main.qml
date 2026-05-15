@@ -433,6 +433,14 @@ ApplicationWindow {
                 }
 
                 ToolButton {
+                    text: AuthManager.isLoggedIn
+                          ? qsTr("User: %1").arg(AuthManager.displayName)
+                          : qsTr("User")
+                    font.pixelSize: 13
+                    onClicked: authDialog.open()
+                }
+
+                ToolButton {
                     text: qsTr("Settings")
                     font.pixelSize: 13
                     enabled: !RecordingManager.isRecording
@@ -1225,6 +1233,10 @@ ApplicationWindow {
 
     SettingsDialog {
         id: settingsDialog
+    }
+
+    AuthDialog {
+        id: authDialog
     }
 
     // App window picker. Populated with top-level visible windows via the

@@ -44,6 +44,8 @@ endforeach()
 # ── Executable ────────────────────────────────────────────────────────────────
 qt_add_executable(appFlowRecClient
     main.cpp
+    AuthManager.h
+    AuthManager.cpp
     UpdateManager.h
     UpdateManager.cpp
     RecordingManager.h
@@ -83,9 +85,12 @@ qt_add_qml_module(appFlowRecClient
     VERSION 1.0
     QML_FILES
         Main.qml
+        AuthDialog.qml
         SettingsDialog.qml
         RegionSelector.qml
     SOURCES
+        AuthManager.h
+        AuthManager.cpp
         UpdateManager.h
         UpdateManager.cpp
         RecordingManager.h

@@ -160,15 +160,28 @@ FlowRecServer/src/main/resources/application.properties
 
 ```properties
 server.port=8080
+spring.datasource.url=jdbc:mysql://localhost:3306/flowrec?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+spring.datasource.username=flowrec
+spring.datasource.password=flowrec
 update.download-base-url=http://YOUR_SERVER_IP:8080/api/v1/update/download
 update.installer-dir=/opt/flowrec/installers
+auth.jwt.secret=CHANGE_ME_TO_A_LONG_RANDOM_SECRET_AT_LEAST_32_BYTES
+auth.jwt.access-token-ttl=86400
+wechat.app-id=YOUR_WECHAT_OPEN_PLATFORM_APP_ID
+wechat.app-secret=YOUR_WECHAT_OPEN_PLATFORM_APP_SECRET
+wechat.redirect-uri=http://YOUR_SERVER_IP:8080/api/v1/auth/wechat/callback
 ```
 
 配置说明：
 
 - `server.port`：服务端 HTTP 端口。
+- `spring.datasource.*`：MySQL 连接配置，首次运行前需要先创建 `flowrec` 数据库和对应账号。
 - `update.download-base-url`：返回给客户端的安装包下载接口基础地址。
 - `update.installer-dir`：存放 `version.json` 与安装包文件的目录。
+- `auth.jwt.secret`：JWT 签名密钥，生产环境必须替换为足够长的随机字符串。
+- `auth.jwt.access-token-ttl`：登录令牌有效期，单位为秒。
+- `wechat.app-id` / `wechat.app-secret`：微信开放平台网站应用配置。
+- `wechat.redirect-uri`：微信扫码登录回调地址，必须与微信开放平台配置的授权回调域名匹配。
 
 生产部署时，也可以在 JAR 同级目录放置外部 `application.properties`，用于覆盖 JAR 内默认配置。
 
@@ -209,6 +222,69 @@ update.installer-dir=/opt/flowrec/installers
 - 实际上传到服务器的安装包文件名。
 
 ## REST API
+
+### 注册
+
+```http
+POST /api/v1/auth/register
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "123456"
+}
+```
+
+成功后返回 JWT 与用户信息。
+
+### 登录
+
+```http
+POST /api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "123456"
+}
+```
+
+响应示例：
+
+```json
+{
+  "token": "jwt-token",
+  "tokenType": "Bearer",
+  "expiresIn": 86400,
+  "user": {
+    "id": 1,
+    "username": "demo",
+    "displayName": "demo",
+    "avatarUrl": null,
+    "wechatBound": false
+  }
+}
+```
+
+### 微信扫码登录
+
+```http
+POST /api/v1/auth/wechat/qrcode
+```
+
+服务端返回扫码会话 `state` 和二维码图片地址。客户端展示二维码后，轮询：
+
+```http
+GET /api/v1/auth/wechat/status?state=STATE
+```
+
+微信开放平台回调地址：
+
+```http
+GET /api/v1/auth/wechat/callback?code=CODE&state=STATE
+```
+
+扫码成功后，状态接口会返回与普通登录一致的 JWT 和用户信息。
 
 ### 检查更新
 
