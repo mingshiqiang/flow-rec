@@ -1,0 +1,21 @@
+{
+  "_comment": "Deploy this file to the installer directory configured by update.installer-dir. Edit version and filename when releasing a new build.",
+  "windows": {
+    "version": "1.0.1",
+    "filename": "flow_rec_setup_v1.0.1.exe",
+    "releaseNotes": "Initial release.",
+    "mandatory": false
+  },
+  "linux": {
+    "version": "1.0.1",
+    "filename": "FlowRec-linux.AppImage",
+    "releaseNotes": "Initial release.",
+    "mandatory": false
+  },
+  "macos": {
+    "version": "1.0.1",
+    "filename": "FlowRec-macos.dmg",
+    "releaseNotes": "Initial release.",
+    "mandatory": false
+  }
+}

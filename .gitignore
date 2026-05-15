@@ -1,0 +1,85 @@
+# ── Qt Client (FlowRecClient) ─────────────────────────────────────────────────
+
+# CMake build output directories
+FlowRecClient/build/
+FlowRecClient/out/
+
+# Qt Creator project files
+FlowRecClient/.qtcreator/
+FlowRecClient/.qmlls.ini
+
+# Qt Creator clangd index cache
+FlowRecClient/**/.qtc_clangd/
+
+# CMake user-specific files
+FlowRecClient/CMakeUserPresets.json
+FlowRecClient/CMakeLists.txt.user*
+
+# Compiled binaries and objects
+FlowRecClient/**/*.exe
+FlowRecClient/**/*.obj
+FlowRecClient/**/*.pdb
+FlowRecClient/**/*.ilk
+FlowRecClient/**/*.exp
+FlowRecClient/**/*.lib
+FlowRecClient/**/*.dll
+
+# ── Java Server (FlowRecServer) ───────────────────────────────────────────────
+
+# Maven build output
+FlowRecServer/target/
+
+# Maven wrapper downloaded jar
+FlowRecServer/.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA project files
+FlowRecServer/.idea/
+FlowRecServer/**/*.iml
+FlowRecServer/**/*.ipr
+FlowRecServer/**/*.iws
+
+# ── IDEs & Editors ────────────────────────────────────────────────────────────
+
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*.swo
+*~
+
+# ── OS generated files ────────────────────────────────────────────────────────
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.directory
+
+# ── Installer / release artifacts ─────────────────────────────────────────────
+
+*.exe
+*.msi
+*.AppImage
+*.dmg
+*.deb
+*.rpm
+*.zip
+*.tar.gz
+
+# Exception: keep version.json template in server resources
+!FlowRecServer/src/main/resources/version.json
+
+pkg_install/exe_files/
+.qoder/
